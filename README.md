@@ -11,7 +11,7 @@ Repo: [github.com/unnnii/moondevstidewater](https://github.com/unnnii/moondevsti
 Open `/`. The five-scene strip at the bottom previews each scene on hover (or focus); click it to pin the strip open, then click a scene to select it. **Play teaser** opens the 12-second in-page teaser. The header condenses once you scroll past the hero; **Trailer**, **Credits** and **Links** jump to their sections, and **Idea machine** opens the studio.
 
 ### The idea machine
-Open `/studio` and:
+Open [the live studio](https://unnnii.github.io/moondevstidewater/studio.html) (or `/studio` when running locally) and:
 
 1. **Pick an engine.** *Local* uses Ollama on this machine — no key, nothing leaves the computer. *API key* lets you paste your own Anthropic/OpenAI-compatible key. *Preview* shows fixed sample copy if no model is available.
 2. **Describe the release** in a sentence (for example, "a synthpop song about leaving a small coastal town at dawn"), choose a release type and a tone, then press **Generate package** (or `⌘`/`Ctrl` + `Enter`).
@@ -24,7 +24,7 @@ The GitHub Pages build is static, so it uses the **Preview** engine: generated c
 
 ## Pages
 - **`/` — release page.** Full-bleed key art with a five-scene reel, a teaser/trailer player, synopsis, end-credit index and release links. The reel previews scenes on hover; the player opens a 12-second in-page teaser unless a real trailer ID is set.
-- **`/studio` — idea machine.** Describe a song or film, pick a tone, and get a logline, three YouTube titles, a description, hashtags and a thumbnail concept. Every field can be copied or rewritten ("Punchier").
+- **`/studio` — idea machine.** Describe a song or film, pick a tone, and get a logline, three YouTube titles, a description, hashtags and a thumbnail concept. Every field can be copied or rewritten ("Punchier"). On the static Pages build this file is `studio.html` and runs in Preview mode.
 - **`POST /api/generate`** — server-side proxy for the local model or a user-supplied API key.
 
 ## Engines
