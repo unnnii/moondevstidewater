@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#000000">
 <meta name="description" content="The Idea Machine — turn a song or film idea into a release package.">
 <title>Idea Machine — Tidewater Studio</title>
-<link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="studio">
@@ -15,14 +15,14 @@
 
 <header class="header">
   <div class="brand">
-    <a class="wordmark" href="/">TIDEWATER<sup>®</sup></a>
+    <a class="wordmark" href="index.html">TIDEWATER<sup>®</sup></a>
     <p class="tagline" id="tagline">A release packager for film and music. Give it a topic; it gives you the packaging.</p>
   </div>
   <nav class="nav" aria-label="Primary">
-    <a href="/#trailer">Trailer</a>
-    <a href="/#credits">Credits</a>
-    <a href="/#links">Links</a>
-    <a href="/studio" aria-current="page">Idea machine <span aria-hidden="true">↗</span></a>
+    <a href="index.html#trailer">Trailer</a>
+    <a href="index.html#credits">Credits</a>
+    <a href="index.html#links">Links</a>
+    <a href="studio.html" aria-current="page">Idea machine <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
 
@@ -171,7 +171,7 @@
     <div class="footer-row">
       <span class="micro dim">Made by unni for moondevs</span>
       <span class="micro dim">Local-first · or bring your own API</span>
-      <a class="micro" href="/">Back to the film ↑</a>
+      <a class="micro" href="index.html">Back to the film ↑</a>
     </div>
   </footer>
 </main>
@@ -212,7 +212,7 @@ const baseUrlEl = $('#baseUrl'), baseRowEl = $('#baseRow'), apiNoteEl = $('#apiN
 const refreshEl = $('#refreshModels'), privacyEl = $('#privacy');
 const engineTabs = [...document.querySelectorAll('.engine-tabs button')];
 const engineBodies = [...document.querySelectorAll('.engine-body')];
-const engine = { mode: 'local', serverKey: false };
+const engine = { mode: 'local', serverKey: false, static: false };
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -220,7 +220,8 @@ const store = {
 };
 
 function syncBadge() {
-  privacyEl.textContent = engine.mode === 'local' ? 'Runs on this machine'
+  privacyEl.textContent = engine.static ? 'Static preview'
+    : engine.mode === 'local' ? 'Runs on this machine'
     : engine.mode === 'preview' ? 'Sample output, no network'
     : 'Key sent with each request';
   if (engine.mode === 'preview') return badge('Preview · sample copy', true);
@@ -264,8 +265,10 @@ function fillModels(models, preferred) {
 }
 
 function localStatus(models) {
-  localNoteEl.classList.toggle('warn', !models.length);
-  if (models.length) {
+  localNoteEl.classList.toggle('warn', !models.length || engine.static);
+  if (engine.static) {
+    localNoteEl.innerHTML = 'This copy is hosted as a static page, so it has no model proxy. Run the project locally with <code>npm start</code> for the local model and API engines, or use Preview here.';
+  } else if (models.length) {
     localNoteEl.textContent = 'Served by Ollama on this machine. The first answer loads the model, so it can take a little longer.';
   } else {
     localNoteEl.innerHTML = 'No local model found. Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, run <code>ollama pull llama3.2:1b</code>, then refresh.';
@@ -285,14 +288,19 @@ async function refreshModels() {
   refreshEl.disabled = true;
   const old = refreshEl.textContent; refreshEl.textContent = 'Checking';
   try {
-    const d = await fetch('/api/models').then(r => r.json());
+    if (engine.static) throw new Error('static');
+    const d = await fetch('api/models').then(r => r.json());
     const models = d.models || [];
     const picked = fillModels(models, d.defaultModel || localModelEl.value);
     if (picked) store.set('tw.localModel', picked);
     localStatus(models);
   } catch {
-    localNoteEl.classList.add('warn');
-    localNoteEl.textContent = 'Could not reach the local model service.';
+    if (engine.static) {
+      localStatus([]);
+    } else {
+      localNoteEl.classList.add('warn');
+      localNoteEl.textContent = 'Could not reach the local model service.';
+    }
   }
   refreshEl.disabled = false; refreshEl.textContent = old;
   syncBadge();
@@ -300,7 +308,9 @@ async function refreshModels() {
 
 async function loadConfig() {
   let c = null;
-  try { c = await fetch('/api/config').then(r => r.json()); } catch {}
+  try { c = await fetch('api/config').then(r => r.json()); } catch {}
+  // The static deployment ships api/config with { static: true }.
+  engine.static = !c || !!c.static;
   const models = c?.local?.models || [];
   engine.serverKey = !!c?.serverKey;
   const picked = fillModels(models, c?.local?.defaultModel || store.get('tw.localModel'));
@@ -333,6 +343,7 @@ function enginePayload() {
 
 function engineIssue() {
   if (engine.mode === 'preview') return '';
+  if (engine.static) return 'This hosted copy is static. Run the project locally for model generation, or switch to Preview.';
   if (engine.mode === 'local') {
     return localModelEl.value ? '' : 'No local model is available. Install Ollama and pull a model, or switch to API key.';
   }
@@ -355,8 +366,29 @@ loadConfig();
 const topicEl = $('#topic'), countEl = $('#count');
 topicEl.addEventListener('input', () => { countEl.textContent = `${topicEl.value.length} / 500`; });
 
+const PREVIEW = {
+  logline: 'Preview: a lighthouse keeper learns the sea has stopped coming back.',
+  titles: ['The Night the Sea Left Town', 'Tidewater (Official Short Film)', 'What Happens When the Ocean Walks Away?'],
+  description: 'This is preview output, so it ignores your topic.\n\nSwitch to the local model or add your own API key for real results written for your idea.\n\nCredits: [add credits]',
+  hashtags: ['shortfilm', 'aifilm', 'indiefilm', 'scifi', 'cinematic', 'filmmaking', 'newrelease', 'tidewater'],
+  thumbnail: 'A tiny figure on a dry seabed, a huge orange sun sitting on the horizon.'
+};
+
+function previewReply(body) {
+  return new Promise(resolve => setTimeout(() => {
+    if (body.refine) {
+      const v = body.refine.value;
+      resolve({ value: Array.isArray(v) ? v.slice(0, 5) : String(v).split(/[.,;]/)[0].trim() + '.' });
+      return;
+    }
+    resolve({ ...PREVIEW, titles: [...PREVIEW.titles], hashtags: [...PREVIEW.hashtags] });
+  }, engine.static ? 150 : 600));
+}
+
 async function call(body) {
-  const r = await fetch('/api/generate', {
+  // Preview works without the Node server, so the page still functions on static hosting.
+  if (engine.mode === 'preview') return previewReply(body);
+  const r = await fetch('api/generate', {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, ...enginePayload() })
   });
   const d = await r.json().catch(() => ({}));

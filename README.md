@@ -2,6 +2,7 @@
 
 A one-page release site for a short film, plus an AI "idea machine" that packages the release for YouTube. Built as one project: the film page uses the idea machine for its own copy, and the tool is open for anyone to package their own song or film.
 
+Live: [unnnii.github.io/moondevstidewater](https://unnnii.github.io/moondevstidewater/)  
 Repo: [github.com/unnnii/moondevstidewater](https://github.com/unnnii/moondevstidewater)
 
 ## How to use
@@ -18,6 +19,8 @@ Open `/studio` and:
 4. **Your key stays in the tab.** It is sent only with the request and is never stored by the server. Engine preferences (never the key) persist in `localStorage`.
 
 The layout is responsive down to small phones, including the reel, teaser, credits, links, engine controls and output.
+
+The GitHub Pages build is static, so it uses the **Preview** engine: generated copy is a fixed sample and nothing leaves the browser. Local Ollama and API-key generation need the Node server (`npm start`).
 
 ## Pages
 - **`/` — release page.** Full-bleed key art with a five-scene reel, a teaser/trailer player, synopsis, end-credit index and release links. The reel previews scenes on hover; the player opens a 12-second in-page teaser unless a real trailer ID is set.
@@ -47,7 +50,9 @@ Ollama is optional. Without it, the studio falls back to **Preview** until a key
 If a server is already running, restart it after pulling changes so `/api/config` and `/api/models` pick up the new engine settings.
 
 ## Deploy
-The app is a single small Node server (`server.js`) that serves `public/` and proxies model requests, so any Node host works (Render, Railway, Fly.io, a VPS). There is no build step.
+The release page is published to GitHub Pages from the `gh-pages` branch, which holds a static copy of `public/` (`index.html`, `studio.html`, `style.css`, `favicon.svg`, `api/config`). After editing `public/`, push the new contents to `gh-pages` to update the live site.
+
+The full app is a single small Node server (`server.js`) that serves `public/` and proxies model requests, so any Node host works too (Render, Railway, Fly.io, a VPS). There is no build step.
 
 1. Create a Node web service from the repo; the start command is `npm start`, which works with platform-injected variables and no `.env` file.
 2. Set `PORT` if the host requires it. Add `ANTHROPIC_API_KEY` only if you want a server-side fallback — otherwise visitors bring their own key.
