@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Tidewater — a short film about the night the sea stopped coming back.">
+<title>Tidewater® — A Short Film</title>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Reusable artwork. One scene per "still" of the film. -->
+<svg class="scene-defs" aria-hidden="true" focusable="false" width="0" height="0">
+<defs>
+  <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#040606"/><stop offset=".45" stop-color="#0a0f0e"/>
+    <stop offset=".78" stop-color="#161d1b"/><stop offset="1" stop-color="#242c28"/>
+  </linearGradient>
+  <radialGradient id="s1glow"><stop offset="0" stop-color="#e9e4d4" stop-opacity=".5"/>
+    <stop offset=".5" stop-color="#e9e4d4" stop-opacity=".1"/><stop offset="1" stop-color="#e9e4d4" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s1sun" cx=".45" cy=".35" r=".75">
+    <stop offset="0" stop-color="#f4f0e1"/><stop offset=".62" stop-color="#e8e3d2"/><stop offset="1" stop-color="#c9c4b2"/>
+  </radialGradient>
+  <linearGradient id="s1mist" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#dfe4dc" stop-opacity="0"/><stop offset=".55" stop-color="#dfe4dc" stop-opacity=".05"/>
+    <stop offset="1" stop-color="#dfe4dc" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="s1sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#131917"/><stop offset=".45" stop-color="#070a09"/><stop offset="1" stop-color="#020303"/>
+  </linearGradient>
+
+  <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#030505"/><stop offset=".6" stop-color="#0a100f"/><stop offset="1" stop-color="#17211f"/>
+  </linearGradient>
+  <radialGradient id="s2glow"><stop offset="0" stop-color="#dbe2dc" stop-opacity=".4"/>
+    <stop offset=".5" stop-color="#dbe2dc" stop-opacity=".08"/><stop offset="1" stop-color="#dbe2dc" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s2sea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0d1312"/><stop offset="1" stop-color="#020303"/>
+  </linearGradient>
+
+  <linearGradient id="s3sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#060808"/><stop offset=".55" stop-color="#101614"/><stop offset="1" stop-color="#222a26"/>
+  </linearGradient>
+  <radialGradient id="s3glow"><stop offset="0" stop-color="#ece5d2" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#ece5d2" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s3sand" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#141a17"/><stop offset=".55" stop-color="#080b0a"/><stop offset="1" stop-color="#020303"/>
+  </linearGradient>
+
+  <linearGradient id="s4fog" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0a0e0d"/><stop offset=".45" stop-color="#18211e"/>
+    <stop offset=".72" stop-color="#222c28"/><stop offset="1" stop-color="#0c1110"/>
+  </linearGradient>
+  <radialGradient id="s4glow"><stop offset="0" stop-color="#d9ded5" stop-opacity=".26"/>
+    <stop offset=".55" stop-color="#d9ded5" stop-opacity=".05"/><stop offset="1" stop-color="#d9ded5" stop-opacity="0"/>
+  </radialGradient>
+
+  <linearGradient id="s5sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#010202"/><stop offset=".55" stop-color="#060a09"/><stop offset="1" stop-color="#0d1412"/>
+  </linearGradient>
+  <radialGradient id="s5glow"><stop offset="0" stop-color="#e6e2d4" stop-opacity=".35"/>
+    <stop offset=".35" stop-color="#e6e2d4" stop-opacity=".09"/><stop offset="1" stop-color="#e6e2d4" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s5horizon" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#e6e2d4" stop-opacity="0"/><stop offset=".5" stop-color="#e6e2d4" stop-opacity=".8"/>
+    <stop offset="1" stop-color="#e6e2d4" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<symbol id="scene1" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="url(#s1sky)"/>
+  <g fill="#dfe5dd">
+    <circle cx="120" cy="120" r="1.4" opacity=".4"/><circle cx="260" cy="210" r="1" opacity=".3"/>
+    <circle cx="390" cy="90" r="1.6" opacity=".45"/><circle cx="540" cy="170" r="1" opacity=".25"/>
+    <circle cx="680" cy="70" r="1.3" opacity=".4"/><circle cx="810" cy="230" r="1.1" opacity=".3"/>
+    <circle cx="930" cy="120" r="1.5" opacity=".4"/><circle cx="1270" cy="80" r="1.2" opacity=".35"/>
+    <circle cx="1400" cy="190" r="1" opacity=".28"/><circle cx="1510" cy="110" r="1.5" opacity=".4"/>
+    <circle cx="60" cy="300" r="1" opacity=".22"/><circle cx="330" cy="350" r="1.2" opacity=".26"/>
+    <circle cx="610" cy="300" r="1" opacity=".22"/><circle cx="1480" cy="330" r="1.2" opacity=".25"/>
+  </g>
+  <rect y="380" width="1600" height="240" fill="url(#s1mist)"/>
+  <g transform="translate(-220 0)">
+    <circle cx="1120" cy="560" r="380" fill="url(#s1glow)"/>
+    <circle cx="1120" cy="560" r="112" fill="url(#s1sun)"/>
+  </g>
+  <rect y="610" width="1600" height="390" fill="url(#s1sea)"/>
+  <path d="M0 610H1600" stroke="#d9d5c6" stroke-width="1.5" opacity=".5"/>
+  <g transform="translate(-220 0)" stroke="#d9d5c6" stroke-linecap="round">
+    <path d="M1024 628h190" stroke-width="5" opacity=".4"/>
+    <path d="M1046 654h150" stroke-width="4" opacity=".3"/>
+    <path d="M988 684h268" stroke-width="3" opacity=".24"/>
+    <path d="M1052 716h158" stroke-width="2" opacity=".18"/>
+    <path d="M1000 752h258" stroke-width="2" opacity=".13"/>
+    <path d="M1060 796h142" stroke-width="1.5" opacity=".1"/>
+    <path d="M1020 848h220" stroke-width="1" opacity=".07"/>
+    <path d="M1090 916h96" stroke-width="1" opacity=".05"/>
+  </g>
+  <g stroke="#a9b3ac" stroke-linecap="round" opacity=".12">
+    <path d="M-40 700Q400 686 900 700T1640 688" stroke-width="1.5"/>
+    <path d="M-40 758Q420 744 940 760T1640 748" stroke-width="1"/>
+    <path d="M-40 828Q460 812 1000 830T1640 816" stroke-width="1"/>
+  </g>
+  <path d="M0 610V556q78-12 156 4t164 2v48Z" fill="#090c0b"/>
+  <path d="M1600 610v-38q-92-14-176 2t-152 4v32Z" fill="#080b0a"/>
+  <path d="M0 1000V872q240-56 470-20t520-8 610 44v112Z" fill="#040606"/>
+</symbol>
+
+<symbol id="scene2" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="url(#s2sky)"/>
+  <g fill="#dfe5dd" opacity=".5">
+    <circle cx="180" cy="140" r="1.6"/><circle cx="340" cy="230" r="1.2"/><circle cx="470" cy="110" r="1.8"/>
+    <circle cx="700" cy="170" r="1.1"/><circle cx="880" cy="90" r="1.5"/><circle cx="1090" cy="180" r="1.3"/>
+    <circle cx="1260" cy="120" r="1.7"/><circle cx="1410" cy="240" r="1.1"/><circle cx="1520" cy="150" r="1.4"/>
+    <circle cx="80" cy="330" r="1.2"/><circle cx="300" cy="400" r="1"/><circle cx="1480" cy="360" r="1.3"/>
+  </g>
+  <g transform="translate(120 0)">
+    <circle cx="560" cy="470" r="300" fill="url(#s2glow)"/>
+    <circle cx="560" cy="470" r="96" fill="#c9d1ca" opacity=".55"/>
+  </g>
+  <rect y="780" width="1600" height="220" fill="url(#s2sea)"/>
+  <path d="M0 780H1600" stroke="#c9d1ca" stroke-width="1.5" opacity=".35"/>
+  <g fill="#e3e8e1" opacity=".045">
+    <path d="M998 408 150 300v220Z"/><path d="M998 408h640l60-140v300Z"/>
+  </g>
+  <g fill="#e3e8e1" opacity=".03">
+    <path d="M998 414 420 360v120Z"/><path d="M998 414h460l30-100v220Z"/>
+  </g>
+  <path d="M958 782 976 440h48l18 342Z" fill="#050707"/>
+  <path d="M976 440 958 782" stroke="#cfd6cf" stroke-opacity=".28" stroke-width="2"/>
+  <rect x="960" y="426" width="82" height="12" fill="#050707"/>
+  <rect x="982" y="394" width="38" height="32" fill="#050707"/>
+  <path d="M978 394h46l-8-18h-30Z" fill="#050707"/>
+  <circle cx="1001" cy="410" r="120" fill="url(#s2glow)"/>
+  <circle cx="1001" cy="410" r="7" fill="#fff" opacity=".9"/>
+  <g stroke="#c9d1ca" stroke-linecap="round" opacity=".16">
+    <path d="M-40 828Q380 816 840 830T1640 818" stroke-width="1.5"/>
+    <path d="M-40 886Q420 872 900 888T1640 874" stroke-width="1"/>
+    <path d="M240 940Q700 928 1120 942T1640 930" stroke-width="1"/>
+  </g>
+  <path d="M0 1000V912q320-40 600-8t560-6 440 26v76Z" fill="#030404"/>
+</symbol>
+
+<symbol id="scene3" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="url(#s3sky)"/>
+  <g transform="translate(-300 0)">
+    <circle cx="1240" cy="304" r="260" fill="url(#s3glow)"/>
+    <circle cx="1240" cy="304" r="64" fill="#e7e1cf"/>
+  </g>
+  <rect y="560" width="1600" height="440" fill="url(#s3sand)"/>
+  <path d="M0 560H1600" stroke="#d6d2c3" stroke-width="1.4" opacity=".4"/>
+  <g fill="none" stroke="#cfccbd" stroke-linecap="round">
+    <path d="M-40 588Q760 568 1640 596" stroke-width="2" opacity=".32"/>
+    <path d="M-40 612Q780 590 1640 620" stroke-width="1.6" opacity=".27"/>
+    <path d="M-40 640Q740 616 1640 648" stroke-width="1.4" opacity=".23"/>
+    <path d="M-40 672Q800 646 1640 680" stroke-width="1.3" opacity=".2"/>
+    <path d="M-40 706Q760 678 1640 714" stroke-width="1.2" opacity=".17"/>
+    <path d="M-40 744Q800 714 1640 752" stroke-width="1.1" opacity=".15"/>
+    <path d="M-40 784Q740 752 1640 792" stroke-width="1" opacity=".13"/>
+    <path d="M-40 828Q800 794 1640 836" stroke-width="1" opacity=".11"/>
+    <path d="M-40 876Q760 840 1640 884" stroke-width="1" opacity=".09"/>
+    <path d="M-40 928Q800 890 1640 936" stroke-width=".8" opacity=".07"/>
+  </g>
+  <g stroke="#d6d2c3" stroke-linecap="round" opacity=".22">
+    <path d="M1176 576h128" stroke-width="3"/>
+    <path d="M1158 604h162" stroke-width="2"/>
+    <path d="M1192 636h94" stroke-width="2"/>
+    <path d="M1164 672h150" stroke-width="1.5"/>
+    <path d="M1204 712h70" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(300 0)">
+    <g fill="#040605">
+      <path d="M322 738q48 28 112 8l8 18q-64 24-130 2Z"/>
+      <path d="M360 700h3v42h-3Z"/><path d="M362 702l30 38h-4Z"/>
+    </g>
+    <path d="M324 738q46 22 104 6" fill="none" stroke="#cbc7b8" stroke-opacity=".3" stroke-width="2"/>
+  </g>
+  <path d="M0 1000V928q300-38 580-6t580-4 440 24v58Z" fill="#030404"/>
+</symbol>
+
+<symbol id="scene4" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="url(#s4fog)"/>
+  <circle cx="820" cy="470" r="430" fill="url(#s4glow)"/>
+  <g stroke="#cfd5cd" opacity=".05" stroke-width="1">
+    <path d="M0 300h1600"/><path d="M0 386h1600"/><path d="M0 470h1600"/><path d="M0 556h1600"/>
+  </g>
+  <g stroke="#dfe4dc" opacity=".05">
+    <path d="M120 0 60 1000"/><path d="M420 0l-60 1000"/><path d="M1240 0l60 1000"/><path d="M1500 0l-40 1000"/>
+  </g>
+  <rect y="730" width="1600" height="270" fill="#070b0a"/>
+  <path d="M0 730h1600" stroke="#d9ded5" stroke-width="1" opacity=".16"/>
+  <g fill="#030505">
+    <circle cx="820" cy="640" r="10"/>
+    <path d="M808 652q12-10 24 0l4 46h-8l-2 32h-5l-2-32-2 32h-5l-2-32h-8Z"/>
+  </g>
+  <ellipse cx="820" cy="734" rx="48" ry="6" fill="#000" opacity=".5"/>
+  <g stroke="#0a0e0d" stroke-width="2" opacity=".7">
+    <path d="M300 730v-44"/><path d="M302 690l22 18"/><path d="M1200 730v-38"/><path d="M1202 696l-20 16"/>
+  </g>
+  <rect width="1600" height="1000" fill="#000" opacity=".14"/>
+</symbol>
+
+<symbol id="scene5" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="url(#s5sky)"/>
+  <circle cx="800" cy="640" r="520" fill="url(#s5glow)"/>
+  <rect x="0" y="636" width="1600" height="3" fill="url(#s5horizon)"/>
+  <g stroke="#e1ddce" stroke-linecap="round" opacity=".18">
+    <path d="M700 664h200" stroke-width="3"/>
+    <path d="M666 696h268" stroke-width="2"/>
+    <path d="M712 734h176" stroke-width="2"/>
+    <path d="M650 778h300" stroke-width="1.5"/>
+    <path d="M720 830h160" stroke-width="1.2"/>
+    <path d="M672 890h256" stroke-width="1"/>
+  </g>
+  <g fill="#040606">
+    <path d="M0 1000V914q300-34 620-4t600-10 380 30v70Z"/>
+    <path d="M0 1000V956q340-26 700 0t900-16v60Z" fill="#020303"/>
+  </g>
+  <path d="M0 914q300-34 620-4t600-10 380 30" fill="none" stroke="#cfd0c2" stroke-opacity=".12" stroke-width="1.5"/>
+  <g transform="translate(240 0)" fill="#030404">
+    <circle cx="520" cy="846" r="7"/>
+    <path d="M512 856q8-7 16 0l3 22h-22Z"/>
+  </g>
+  <ellipse cx="760" cy="882" rx="30" ry="4" fill="#000" opacity=".6"/>
+  <g fill="#dfe5dd" opacity=".55">
+    <circle cx="200" cy="180" r="1.4"/><circle cx="420" cy="100" r="1.1"/><circle cx="760" cy="150" r="1.3"/>
+    <circle cx="1080" cy="220" r="1.5"/><circle cx="1340" cy="120" r="1.2"/><circle cx="1460" cy="300" r="1.4"/>
+    <circle cx="980" cy="320" r="1"/><circle cx="320" cy="330" r="1.2"/><circle cx="1240" cy="420" r="1"/>
+  </g>
+</symbol>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="brand">
+    <a class="wordmark" href="index.html">TIDEWATER<sup>®</sup></a>
+    <p class="tagline" id="tagline">for moondevs by unni</p>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#trailer">Trailer</a>
+    <a href="#credits">Credits</a>
+    <a href="#links">Links</a>
+    <a href="studio.html">Idea machine <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-label="Tidewater, a short film">
+    <div class="stage" id="stage" aria-hidden="true">
+      <svg class="stage-media on" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-scene="0"><use href="#scene1"/></svg>
+      <svg class="stage-media" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-scene="1"><use href="#scene2"/></svg>
+      <svg class="stage-media" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-scene="2"><use href="#scene3"/></svg>
+      <svg class="stage-media" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-scene="3"><use href="#scene4"/></svg>
+      <svg class="stage-media" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" data-scene="4"><use href="#scene5"/></svg>
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="hero-title">
+      <div class="lockup">
+        <b>TIDEWATER<sup>®</sup></b>
+        <span aria-hidden="true">×</span>
+        <small>A short film</small>
+      </div>
+      <p class="scene-line" id="sceneLine">[01 — The sea leaves]</p>
+    </div>
+
+    <button class="play-teaser" id="playTeaser" type="button" aria-haspopup="dialog" aria-controls="teaser">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="play-label">Play teaser</span>
+      <span class="play-time">00:12</span>
+    </button>
+
+    <nav class="reel" id="reel" aria-label="Scenes from the film">
+      <div class="reel-clip">
+        <div class="reel-track" id="reelTrack"></div>
+      </div>
+    </nav>
+  </section>
+
+  <section class="sec" id="trailer">
+    <div class="sec-head reveal">
+      <span class="micro">01 / Trailer</span>
+      <span class="micro dim">Runtime 07:12 — 2026</span>
+    </div>
+    <h2 class="display reveal">Trailer</h2>
+
+    <div class="player reveal" id="player" role="button" tabindex="0" aria-label="Play the Tidewater teaser">
+      <svg class="player-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene1"/></svg>
+      <div class="player-shade" aria-hidden="true"></div>
+      <div class="player-top">
+        <span class="micro">Tidewater — Teaser</span>
+        <span class="micro">00:12</span>
+      </div>
+      <span class="player-ring" aria-hidden="true"></span>
+      <div class="player-bottom">
+        <span class="micro">Play the teaser</span>
+        <span class="micro">Sound design — unni</span>
+      </div>
+    </div>
+
+    <div class="cap reveal">
+      <span class="micro dim">Directed by unni</span>
+      <span class="micro dim">Shot on location — 2026</span>
+    </div>
+  </section>
+
+  <section class="sec" id="synopsis">
+    <div class="sec-head reveal">
+      <span class="micro">02 / Synopsis</span>
+      <span class="micro dim">Fiction — 7 min</span>
+    </div>
+
+    <div class="synopsis">
+      <p class="statement reveal">Every night, the sea walks out of Bellport and leaves the boats stranded on dry sand. The town has learned to live with it. <span>The lighthouse keeper has not.</span></p>
+      <div class="synopsis-side reveal">
+        <p>On the third night without a tide, he rows out across the seabed to ask where the water went — and finds something waiting in the dark that remembers his name.</p>
+        <dl class="facts">
+          <div class="fact"><dt class="micro dim">Format</dt><dd class="micro">Short film</dd></div>
+          <div class="fact"><dt class="micro dim">Runtime</dt><dd class="micro">07:12</dd></div>
+          <div class="fact"><dt class="micro dim">Year</dt><dd class="micro">2026</dd></div>
+          <div class="fact"><dt class="micro dim">Status</dt><dd class="micro">Now streaming</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="credits">
+    <div class="sec-head reveal">
+      <span class="micro">03 / Credits</span>
+      <span class="micro dim">A Tidewater Studio production</span>
+    </div>
+    <h2 class="display reveal">Credits</h2>
+
+    <ol class="credits">
+      <li class="reveal"><span class="micro dim">01</span><span class="role">Director</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">02</span><span class="role">Writer</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">03</span><span class="role">Producer</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">04</span><span class="role">Director of photography</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">05</span><span class="role">Original score</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">06</span><span class="role">Sound design</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">07</span><span class="role">Narration</span><span class="person">unni</span></li>
+      <li class="reveal"><span class="micro dim">08</span><span class="role">Colour &amp; finish</span><span class="person">unni</span></li>
+    </ol>
+  </section>
+
+  <section class="tool" id="tool">
+    <div class="sec-head">
+      <span class="micro">04 / The Idea Machine</span>
+      <span class="micro">Built for this release</span>
+    </div>
+    <div class="tool-grid">
+      <h2>Turn a topic into a release package.</h2>
+      <div class="tool-copy">
+        <p>This page was packaged with the idea machine: a small AI tool that takes a song or film idea and writes the logline, three YouTube titles, a description, hashtags and a thumbnail concept.</p>
+        <ul class="tool-tags" aria-label="What it generates">
+          <li>Logline</li><li>3 titles</li><li>Description</li><li>Hashtags</li><li>Thumbnail</li>
+        </ul>
+        <a class="tool-cta" href="studio.html">Open the idea machine <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="links">
+    <div class="sec-head reveal">
+      <span class="micro">05 / Links</span>
+      <span class="micro dim">Source on GitHub</span>
+    </div>
+    <h2 class="display reveal">Links</h2>
+
+    <ul class="links">
+      <li class="reveal"><a href="https://github.com/unnnii/moondevstidewater" target="_blank" rel="noopener">
+        <span class="micro dim">01</span><span class="label">YouTube</span>
+        <span class="meta">github.com/unnnii/moondevstidewater</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/unnnii/moondevstidewater" target="_blank" rel="noopener">
+        <span class="micro dim">02</span><span class="label">Instagram</span>
+        <span class="meta">github.com/unnnii/moondevstidewater</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/unnnii/moondevstidewater" target="_blank" rel="noopener">
+        <span class="micro dim">03</span><span class="label">Contact</span>
+        <span class="meta">github.com/unnnii/moondevstidewater</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li class="reveal"><a href="https://github.com/unnnii/moondevstidewater" target="_blank" rel="noopener">
+        <span class="micro dim">04</span><span class="label">Idea machine</span>
+        <span class="meta">github.com/unnnii/moondevstidewater</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-row">
+      <span class="micro dim">Made by unni for moondevs</span>
+      <span class="micro dim">Title, description &amp; hashtags drafted with the idea machine</span>
+      <a class="micro" href="#top">Back to top ↑</a>
+    </div>
+    <p class="footer-mark" aria-hidden="true">TIDEWATER<span>®</span></p>
+  </footer>
+</main>
+
+<div class="teaser" id="teaser" role="dialog" aria-modal="true" aria-labelledby="teaserTitle" hidden>
+  <div class="teaser-media" id="teaserMedia" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene1"/></svg>
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene3"/></svg>
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene2"/></svg>
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><use href="#scene5"/></svg>
+  </div>
+  <div class="teaser-video" id="teaserVideo"></div>
+  <div class="teaser-card" id="teaserCard">
+    <p class="teaser-kicker" id="teaserKicker">TIDEWATER</p>
+    <h2 class="teaser-title" id="teaserTitle">Every night<br>the sea walks out.</h2>
+  </div>
+  <div class="teaser-ui">
+    <div class="teaser-progress" aria-hidden="true"><i id="teaserBar"></i></div>
+    <span class="teaser-count" id="teaserCount">01 / 04</span>
+    <button class="teaser-close" id="teaserClose" type="button">Close ✕</button>
+  </div>
+</div>
+
+<script>
+const RELEASE = { trailerId: '' }; // e.g. 'dQw4w9WgXcQ'
+const SCENES = [
+  { label: 'The sea leaves' },
+  { label: 'The lighthouse' },
+  { label: 'Low tide' },
+  { label: 'The keeper' },
+  { label: 'It returns' }
+];
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* tagline word reveal */
+(() => {
+  const el = $('#tagline');
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  words.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.className = 'w';
+    const inner = document.createElement('i');
+    inner.textContent = w;
+    inner.style.setProperty('--d', i);
+    span.appendChild(inner);
+    el.append(span, ' ');
+  });
+})();
+
+/* scene stage */
+let current = 0;
+const layers = [...document.querySelectorAll('.stage-media')];
+const sceneLine = $('#sceneLine');
+function setScene(i) {
+  i = (i + SCENES.length) % SCENES.length;
+  current = i;
+  layers.forEach((l, j) => l.classList.toggle('on', j === i));
+  sceneLine.textContent = `[0${i + 1} — ${SCENES[i].label}]`;
+  document.querySelectorAll('.thumb').forEach(t => t.setAttribute('aria-pressed', String(+t.dataset.scene === i)));
+}
+
+/* reel: one still per scene, full width */
+const reel = $('#reel'), track = $('#reelTrack');
+let reelHover = false;
+function buildReel() {
+  track.replaceChildren();
+  SCENES.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'thumb'; b.dataset.scene = i;
+    b.setAttribute('aria-label', `Scene ${i + 1}: ${s.label}`);
+    b.setAttribute('aria-pressed', String(i === current));
+    b.innerHTML = `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#scene${i + 1}"/></svg><span class="t">0${i + 1}</span>`;
+    track.append(b);
+  });
+}
+buildReel();
+
+reel.addEventListener('pointerenter', () => { reelHover = true; document.body.classList.add('reel-open'); });
+reel.addEventListener('pointerleave', () => { reelHover = false; document.body.classList.remove('reel-open'); });
+reel.addEventListener('focusin', () => document.body.classList.add('reel-open'));
+reel.addEventListener('focusout', () => document.body.classList.remove('reel-open'));
+reel.addEventListener('pointerover', e => {
+  const t = e.target.closest('.thumb');
+  if (t) setScene(+t.dataset.scene);
+});
+reel.addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (t) setScene(+t.dataset.scene);
+});
+reel.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const dir = e.key === 'ArrowRight' ? 1 : -1;
+  const next = (current + dir + SCENES.length) % SCENES.length;
+  setScene(next);
+  track.querySelector(`.thumb[data-scene="${next}"]`)?.focus();
+  e.preventDefault();
+});
+if (!reduce) setInterval(() => {
+  const modal = document.getElementById('teaser');
+  if (!reelHover && modal && modal.hidden && !document.body.classList.contains('past-hero') && document.visibilityState === 'visible') setScene(current + 1);
+}, 3600);
+
+/* header + reel state on scroll */
+const hero = $('.hero');
+let ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    document.body.classList.toggle('past-hero', scrollY > hero.offsetHeight * .55);
+    ticking = false;
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* reveal on scroll */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.setProperty('--d', String(i % 4));
+  io.observe(el);
+});
+
+/* subtle pointer parallax on the stage */
+if (!reduce) {
+  const stageEl = $('#stage');
+  hero.addEventListener('pointermove', e => {
+    const nx = (e.clientX / innerWidth - .5) * -14;
+    const ny = (e.clientY / innerHeight - .5) * -10;
+    stageEl.style.transform = `translate3d(${nx}px,${ny}px,0) scale(1.02)`;
+  });
+  hero.addEventListener('pointerleave', () => { stageEl.style.transform = ''; });
+}
+
+/* teaser + trailer modal */
+const teaser = $('#teaser'), media = $('#teaserMedia'), card = $('#teaserCard');
+const kicker = $('#teaserKicker'), title = $('#teaserTitle'), bar = $('#teaserBar');
+const count = $('#teaserCount'), closeBtn = $('#teaserClose');
+const videoBox = $('#teaserVideo');
+const steps = [
+  { scene: 0, kicker: 'TIDEWATER — A SHORT FILM', title: 'Every night,<br>the sea walks out.', ms: 2400 },
+  { scene: 1, kicker: 'BELLPORT, 2026', title: 'One night,<br>it doesn’t come back.', ms: 2400 },
+  { scene: 2, kicker: 'THE KEEPER ROWS OUT', title: 'The water is<br>still out there.', ms: 2200 },
+  { scene: 3, kicker: '07 MIN — 2026', title: 'Tidewater', ms: 2800 }
+];
+const LOOP_GAP = 500;
+const LOOP_MS = steps.reduce((a, s) => a + s.ms, 0) + LOOP_GAP;
+let timers = [], lastFocus = null;
+
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+function showTeaserStep(i) {
+  const s = steps[i];
+  [...media.children].forEach((l, j) => l.classList.toggle('on', j === s.scene));
+  card.classList.remove('show');
+  void card.offsetWidth;
+  kicker.textContent = s.kicker;
+  title.innerHTML = s.title;
+  card.classList.add('show');
+  count.textContent = `0${i + 1} / 0${steps.length}`;
+  timers.push(setTimeout(() => {
+    if (i + 1 < steps.length) showTeaserStep(i + 1);
+    else timers.push(setTimeout(() => { if (!teaser.hidden) beginTeaser(); }, LOOP_GAP));
+  }, s.ms));
+}
+
+function beginTeaser() {
+  clearTimers();
+  bar.style.transition = 'none'; bar.style.width = '0';
+  void bar.offsetWidth;
+  bar.style.transition = `width ${LOOP_MS}ms linear`;
+  bar.style.width = '100%';
+  showTeaserStep(0);
+}
+
+function openTeaser() {
+  lastFocus = document.activeElement;
+  teaser.hidden = false;
+  document.body.style.overflow = 'hidden';
+  teaser.classList.toggle('has-video', !!RELEASE.trailerId);
+  videoBox.replaceChildren();
+  if (RELEASE.trailerId) {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(RELEASE.trailerId) + '?autoplay=1&rel=0';
+    f.title = 'Tidewater trailer'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    videoBox.append(f);
+    media.style.display = 'none';
+  } else {
+    media.style.display = '';
+    if (reduce) { media.firstElementChild?.classList.add('on'); card.classList.add('show'); }
+    else beginTeaser();
+  }
+  closeBtn.focus();
+}
+function closeTeaser() {
+  clearTimers();
+  teaser.hidden = true;
+  teaser.classList.remove('has-video');
+  document.body.style.overflow = '';
+  videoBox.replaceChildren();
+  media.style.display = '';
+  card.classList.remove('show');
+  [...media.children].forEach(l => l.classList.remove('on'));
+  if (lastFocus) lastFocus.focus();
+}
+$('#playTeaser').addEventListener('click', openTeaser);
+$('#player').addEventListener('click', openTeaser);
+$('#player').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTeaser(); }
+});
+closeBtn.addEventListener('click', closeTeaser);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !teaser.hidden) closeTeaser();
+});
+</script>
+</body>
+</html>
