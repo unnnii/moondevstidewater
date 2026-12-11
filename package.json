@@ -2,6 +2,6 @@
   "name": "tidewater-studio",
   "version": "1.0.0",
   "description": "Release page + AI idea machine for film and music releases",
-  "scripts": { "start": "node --env-file=.env server.js" },
-  "engines": { "node": ">=20.6" }
+  "scripts": { "start": "node --env-file-if-exists=.env server.js" },
+  "engines": { "node": ">=20.19" }
 }

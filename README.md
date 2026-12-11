@@ -36,10 +36,11 @@ The idea machine is local-first. Pick an engine at the top of the form:
 If a server-side `ANTHROPIC_API_KEY` is configured, "API key" also works without the visitor entering one.
 
 ## Run
-1. Node 20.6+ — no dependencies, so `npm install` is not needed.
-2. Optional: [install Ollama](https://ollama.com) and pull a model, e.g. `ollama pull llama3.2:3b` (about 2 GB; `llama3.2:1b` is faster and lighter).
-3. `cp .env.example .env` (optional: add `ANTHROPIC_API_KEY`, or leave it empty for local/preview).
-4. `npm start`, then open http://localhost:3000
+1. `git clone https://github.com/unnnii/moondevstidewater.git && cd moondevstidewater`
+2. Node 20.19+ — no dependencies, so `npm install` is not needed.
+3. Optional: [install Ollama](https://ollama.com) and pull a model, e.g. `ollama pull llama3.2:3b` (about 2 GB; `llama3.2:1b` is faster and lighter).
+4. Optional: `cp .env.example .env` to add `ANTHROPIC_API_KEY`, `OLLAMA_URL` or `PORT`. The server starts without a `.env` file.
+5. `npm start`, then open http://localhost:3000
 
 Ollama is optional. Without it, the studio falls back to **Preview** until a key is entered.
 
@@ -48,7 +49,7 @@ If a server is already running, restart it after pulling changes so `/api/config
 ## Deploy
 The app is a single small Node server (`server.js`) that serves `public/` and proxies model requests, so any Node host works (Render, Railway, Fly.io, a VPS). There is no build step.
 
-1. Push the repo and create a Node web service from it; the start command is `npm start`.
+1. Create a Node web service from the repo; the start command is `npm start`, which works with platform-injected variables and no `.env` file.
 2. Set `PORT` if the host requires it. Add `ANTHROPIC_API_KEY` only if you want a server-side fallback — otherwise visitors bring their own key.
 3. Local Ollama only makes sense on the visitor's machine. On a hosted server, point `OLLAMA_URL` at a reachable Ollama instance or rely on the API-key/preview engines.
 
