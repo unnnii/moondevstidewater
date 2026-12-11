@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="The Idea Machine — turn a song or film idea into a release package.">
+<title>Idea Machine — Tidewater Studio</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="studio">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="header">
+  <div class="brand">
+    <a class="wordmark" href="/">TIDEWATER<sup>®</sup></a>
+    <p class="tagline" id="tagline">A release packager for film and music. Give it a topic; it gives you the packaging.</p>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="/#trailer">Trailer</a>
+    <a href="/#credits">Credits</a>
+    <a href="/#links">Links</a>
+    <a href="/studio" aria-current="page">Idea machine <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main class="studio-main">
+  <section class="studio-hero">
+    <h1 class="reveal"><span>Idea</span><span class="outline">Machine</span></h1>
+    <div class="studio-intro reveal">
+      <p>Describe a song or a short film in a sentence. The machine writes the logline, three YouTube titles, a description, hashtags and a thumbnail concept.</p>
+      <p class="intro-sub">Runs on a small local model by default. Bring your own API key if you'd rather not run one.</p>
+      <div class="intro-meta">
+        <span class="micro dim">Prompt → package</span>
+        <span class="micro dim">Local model or your key</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="workbench">
+    <section class="form-panel" aria-labelledby="formTitle">
+      <div class="panel-head">
+        <h2 class="micro" id="formTitle">Input / 01</h2>
+        <span class="micro dim">⌘ + Enter</span>
+      </div>
+
+      <div class="engine" id="engine">
+        <div class="engine-top">
+          <span class="micro dim">Engine</span>
+          <div class="engine-tabs" role="group" aria-label="Generation engine">
+            <button type="button" data-engine="local" aria-pressed="true">Local</button>
+            <button type="button" data-engine="api" aria-pressed="false">API key</button>
+            <button type="button" data-engine="preview" aria-pressed="false">Preview</button>
+          </div>
+        </div>
+
+        <div class="engine-body" data-engine="local">
+          <div class="engine-row">
+            <label class="engine-field">
+              <span class="micro dim">Model · Ollama</span>
+              <select id="localModel"></select>
+            </label>
+            <button class="text-btn" id="refreshModels" type="button">Refresh</button>
+          </div>
+          <p class="engine-note" id="localNote">Checking for a local model…</p>
+        </div>
+
+        <div class="engine-body" data-engine="api" hidden>
+          <div class="engine-row">
+            <label class="engine-field">
+              <span class="micro dim">Provider</span>
+              <select id="provider">
+                <option value="anthropic">Anthropic</option>
+                <option value="openai">OpenAI</option>
+                <option value="compatible">Custom API</option>
+              </select>
+            </label>
+            <label class="engine-field">
+              <span class="micro dim">Model</span>
+              <input id="apiModel" type="text" autocomplete="off" spellcheck="false" placeholder="claude-sonnet-5-5">
+            </label>
+          </div>
+          <div class="engine-row">
+            <label class="engine-field">
+              <span class="micro dim">API key</span>
+              <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+            </label>
+          </div>
+          <div class="engine-row" id="baseRow" hidden>
+            <label class="engine-field">
+              <span class="micro dim">Base URL</span>
+              <input id="baseUrl" type="text" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1">
+            </label>
+          </div>
+          <p class="engine-note" id="apiNote">Your key stays in this tab and is sent only with your request. It is never stored on the server.</p>
+        </div>
+
+        <div class="engine-body" data-engine="preview" hidden>
+          <p class="engine-note">Fixed sample output. No model, no key, no network call — useful for a quick look at the format.</p>
+        </div>
+      </div>
+
+      <form id="f" novalidate>
+        <div class="two">
+          <label class="field">
+            <span class="micro dim">Release type</span>
+            <select name="kind">
+              <option value="film">Short film</option>
+              <option value="song">Song</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="micro dim">Tone</span>
+            <select name="tone">
+              <option>Epic trailer voice</option>
+              <option>Indie drama</option>
+              <option>Dark sci-fi</option>
+              <option>Warm and nostalgic</option>
+              <option>Playful and punchy</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field field-topic">
+          <span class="micro dim">What is it about?</span>
+          <textarea name="topic" id="topic" maxlength="500" rows="5" required
+            placeholder="A lighthouse keeper discovers the sea has stopped returning to a fishing town."></textarea>
+        </label>
+        <div class="counter"><span class="micro dim" id="count">0 / 500</span><span class="micro dim">Be specific</span></div>
+
+        <button class="generate" id="go" type="submit">
+          <span>Generate package</span><span aria-hidden="true">→</span>
+        </button>
+        <div class="form-note">
+          <span id="mode"><span class="mode-dot" aria-hidden="true"></span>Local model</span>
+          <span id="privacy">Runs on this machine</span>
+        </div>
+      </form>
+    </section>
+
+    <section class="out-panel" aria-labelledby="outTitle">
+      <div class="panel-head">
+        <h2 class="micro" id="outTitle">Output / 02</h2>
+        <div class="out-status">
+          <span class="micro dim" id="status" role="status" aria-live="polite">Idle</span>
+          <button class="text-btn" id="copyAll" type="button" hidden>Copy all</button>
+        </div>
+      </div>
+
+      <div class="out-body" id="outBody">
+        <div class="empty" id="empty">
+          <span class="ghost" aria-hidden="true">00</span>
+          <div class="empty-copy">
+            <p class="micro">Your package will appear here</p>
+            <p class="empty-sub">Logline · 3 titles · description · hashtags · thumbnail concept</p>
+          </div>
+          <div class="empty-foot">
+            <span class="micro dim">Awaiting input</span>
+            <span class="micro dim">07 items</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="out-note">Drafts only. Check names, rights and facts before publishing.</p>
+    </section>
+  </div>
+
+  <footer class="footer studio-footer">
+    <div class="footer-row">
+      <span class="micro dim">Made by unni for moondevs</span>
+      <span class="micro dim">Local-first · or bring your own API</span>
+      <a class="micro" href="/">Back to the film ↑</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const form = $('#f'), outBody = $('#outBody'), status = $('#status');
+const emptyState = $('#empty');
+let data = null, busy = false, loadedTopic = '';
+
+/* tagline word reveal */
+(() => {
+  const el = $('#tagline');
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  words.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.className = 'w';
+    const inner = document.createElement('i');
+    inner.textContent = w;
+    inner.style.setProperty('--d', i);
+    span.appendChild(inner);
+    el.append(span, ' ');
+  });
+})();
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.setProperty('--d', i % 4); io.observe(el); });
+
+/* engine: local model by default, optional user-linked API */
+const modeEl = $('#mode'), localModelEl = $('#localModel'), localNoteEl = $('#localNote');
+const providerEl = $('#provider'), apiModelEl = $('#apiModel'), apiKeyEl = $('#apiKey');
+const baseUrlEl = $('#baseUrl'), baseRowEl = $('#baseRow'), apiNoteEl = $('#apiNote');
+const refreshEl = $('#refreshModels'), privacyEl = $('#privacy');
+const engineTabs = [...document.querySelectorAll('.engine-tabs button')];
+const engineBodies = [...document.querySelectorAll('.engine-body')];
+const engine = { mode: 'local', serverKey: false };
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+
+function syncBadge() {
+  privacyEl.textContent = engine.mode === 'local' ? 'Runs on this machine'
+    : engine.mode === 'preview' ? 'Sample output, no network'
+    : 'Key sent with each request';
+  if (engine.mode === 'preview') return badge('Preview · sample copy', true);
+  if (engine.mode === 'local') {
+    const m = localModelEl.value;
+    return badge(m ? `Local · ${m}` : 'Local model', !m);
+  }
+  const p = providerEl.value;
+  const name = p === 'anthropic' ? 'Anthropic' : p === 'openai' ? 'OpenAI' : 'Custom API';
+  const mine = apiKeyEl.value.trim();
+  const siteKey = engine.serverKey && p === 'anthropic';
+  badge(name + (mine ? ' · your key' : siteKey ? ' · site key' : ' · add key'), !mine && !siteKey);
+}
+
+function badge(label, warn) {
+  const dot = document.createElement('span');
+  dot.className = 'mode-dot' + (warn ? ' demo' : '');
+  dot.setAttribute('aria-hidden', 'true');
+  modeEl.replaceChildren(dot, document.createTextNode(label));
+}
+
+function setMode(mode, save = true) {
+  engine.mode = mode;
+  engineTabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.engine === mode)));
+  engineBodies.forEach(b => { b.hidden = b.dataset.engine !== mode; });
+  if (save) store.set('tw.engine', mode);
+  syncBadge();
+}
+
+function fillModels(models, preferred) {
+  localModelEl.replaceChildren();
+  if (!models.length) {
+    localModelEl.append(new Option('No local model found', ''));
+    localModelEl.disabled = true;
+    return '';
+  }
+  localModelEl.disabled = false;
+  models.forEach(m => localModelEl.append(new Option(m, m)));
+  localModelEl.value = models.includes(preferred) ? preferred : models[0];
+  return localModelEl.value;
+}
+
+function localStatus(models) {
+  localNoteEl.classList.toggle('warn', !models.length);
+  if (models.length) {
+    localNoteEl.textContent = 'Served by Ollama on this machine. The first answer loads the model, so it can take a little longer.';
+  } else {
+    localNoteEl.innerHTML = 'No local model found. Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, run <code>ollama pull llama3.2:1b</code>, then refresh.';
+  }
+}
+
+function syncProvider() {
+  const p = providerEl.value;
+  store.set('tw.provider', p);
+  baseRowEl.hidden = p === 'anthropic';
+  apiModelEl.placeholder = p === 'anthropic' ? 'claude-sonnet-5-5' : p === 'openai' ? 'gpt-4o-mini' : 'model-name';
+  baseUrlEl.placeholder = p === 'openai' ? 'https://api.openai.com/v1' : 'https://your-endpoint/v1';
+  syncBadge();
+}
+
+async function refreshModels() {
+  refreshEl.disabled = true;
+  const old = refreshEl.textContent; refreshEl.textContent = 'Checking';
+  try {
+    const d = await fetch('/api/models').then(r => r.json());
+    const models = d.models || [];
+    const picked = fillModels(models, d.defaultModel || localModelEl.value);
+    if (picked) store.set('tw.localModel', picked);
+    localStatus(models);
+  } catch {
+    localNoteEl.classList.add('warn');
+    localNoteEl.textContent = 'Could not reach the local model service.';
+  }
+  refreshEl.disabled = false; refreshEl.textContent = old;
+  syncBadge();
+}
+
+async function loadConfig() {
+  let c = null;
+  try { c = await fetch('/api/config').then(r => r.json()); } catch {}
+  const models = c?.local?.models || [];
+  engine.serverKey = !!c?.serverKey;
+  const picked = fillModels(models, c?.local?.defaultModel || store.get('tw.localModel'));
+  if (picked) store.set('tw.localModel', picked);
+  localStatus(models);
+  if (engine.serverKey) apiNoteEl.textContent = 'This site has a key configured. Paste yours to use it instead — it is only kept in this tab.';
+
+  const savedProvider = store.get('tw.provider');
+  if (['anthropic', 'openai', 'compatible'].includes(savedProvider)) providerEl.value = savedProvider;
+  const savedModel = store.get('tw.apiModel');
+  if (savedModel) apiModelEl.value = savedModel;
+  syncProvider();
+
+  const savedMode = store.get('tw.engine');
+  const mode = ['local', 'api', 'preview'].includes(savedMode)
+    ? savedMode
+    : (models.length ? 'local' : (engine.serverKey ? 'api' : 'preview'));
+  setMode(mode, false);
+}
+
+function enginePayload() {
+  if (engine.mode === 'preview') return { engine: 'preview' };
+  if (engine.mode === 'local') return { engine: 'local', model: localModelEl.value || undefined };
+  const model = apiModelEl.value.trim() || undefined;
+  if (providerEl.value === 'anthropic') {
+    return { engine: 'anthropic', model, apiKey: apiKeyEl.value.trim() || undefined };
+  }
+  return { engine: 'openai', model, apiKey: apiKeyEl.value.trim() || undefined, baseUrl: baseUrlEl.value.trim() || undefined };
+}
+
+function engineIssue() {
+  if (engine.mode === 'preview') return '';
+  if (engine.mode === 'local') {
+    return localModelEl.value ? '' : 'No local model is available. Install Ollama and pull a model, or switch to API key.';
+  }
+  if (providerEl.value === 'anthropic' && !apiKeyEl.value.trim() && !engine.serverKey) {
+    return 'Add your Anthropic API key, or switch to the local model.';
+  }
+  if (providerEl.value !== 'anthropic' && !apiKeyEl.value.trim()) return 'Add an API key for this provider.';
+  if (providerEl.value === 'compatible' && !baseUrlEl.value.trim()) return 'Add the base URL of your OpenAI-compatible endpoint.';
+  return '';
+}
+
+engineTabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.engine)));
+localModelEl.addEventListener('change', () => { store.set('tw.localModel', localModelEl.value); syncBadge(); });
+providerEl.addEventListener('change', syncProvider);
+apiModelEl.addEventListener('input', () => { store.set('tw.apiModel', apiModelEl.value.trim()); syncBadge(); });
+apiKeyEl.addEventListener('input', syncBadge);
+refreshEl.addEventListener('click', refreshModels);
+loadConfig();
+
+const topicEl = $('#topic'), countEl = $('#count');
+topicEl.addEventListener('input', () => { countEl.textContent = `${topicEl.value.length} / 500`; });
+
+async function call(body) {
+  const r = await fetch('/api/generate', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...body, ...enginePayload() })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Request failed.');
+  return d;
+}
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag); if (cls) e.className = cls;
+  if (text != null) e.textContent = text; return e;
+};
+const asText = v => Array.isArray(v) ? v.map(h => '#' + String(h).replace(/^#/, '')).join(' ') : String(v);
+
+function actions(onCopy, onPunch) {
+  const wrap = el('div', 'acts');
+  const copy = el('button', 'text-btn', 'Copy'); copy.type = 'button';
+  const punch = el('button', 'text-btn', 'Punchier'); punch.type = 'button';
+  copy.onclick = async e => { e.stopPropagation(); onCopy(copy); };
+  punch.onclick = async e => { e.stopPropagation(); onPunch(punch); };
+  wrap.append(copy, punch); return wrap;
+}
+
+async function copyText(text, btn) {
+  let ok = false;
+  // Some browsers leave writeText pending when permission is unclear, so never
+  // let the button hang: race it and fall back to the legacy copy command.
+  try {
+    ok = await Promise.race([
+      navigator.clipboard.writeText(text).then(() => true, () => false),
+      new Promise(r => setTimeout(() => r(false), 700))
+    ]);
+  } catch { ok = false; }
+  if (!ok) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+      document.body.append(ta);
+      ta.select();
+      ok = document.execCommand('copy');
+      ta.remove();
+    } catch { ok = false; }
+  }
+  const old = btn.textContent;
+  btn.textContent = ok ? 'Copied' : 'Copy failed';
+  setTimeout(() => btn.textContent = old, 1200);
+}
+
+function render() {
+  outBody.replaceChildren();
+  const frag = document.createDocumentFragment();
+  let i = 0;
+
+  const block = (label, text, onCopy, onPunch, big) => {
+    const art = el('article', 'block');
+    art.style.setProperty('--i', i++);
+    const head = el('div', 'block-head');
+    head.append(el('h3', 'micro', label), actions(onCopy, onPunch));
+    const p = el('p', big ? 'block-text big' : 'block-text', text);
+    art.append(head, p);
+    frag.append(art);
+    return p;
+  };
+
+  const refine = async (label, value, btn, update) => {
+    btn.disabled = true; btn.textContent = 'Rewriting';
+    status.textContent = 'Rewriting';
+    try {
+      const { value: raw } = await call({ refine: { label, value } });
+      let next = Array.isArray(raw) ? raw.map(String).filter(Boolean) : String(raw ?? '').trim();
+      if (label === 'Hashtags') {
+        const parts = Array.isArray(next) ? next : String(next).split(/[\s,]+/);
+        next = parts.map(h => h.replace(/^#/, '').replace(/[^\p{L}\p{N}_]+/gu, '')).filter(Boolean).slice(0, 8);
+      }
+      if (Array.isArray(next) ? !next.length : !next) throw new Error('The model returned an empty rewrite. Try again.');
+      update(next); render(); status.textContent = 'Ready / 07 items';
+    } catch (e) {
+      status.textContent = 'Error';
+      flashError(e.message);
+      btn.disabled = false; btn.textContent = 'Punchier';
+    }
+  };
+
+  block('Logline', data.logline,
+    btn => copyText(data.logline, btn),
+    btn => refine('Logline', data.logline, btn, v => data.logline = v), true);
+
+  /* titles group */
+  const titles = el('article', 'block block-titles');
+  titles.style.setProperty('--i', i++);
+  const th = el('div', 'block-head');
+  th.append(el('h3', 'micro', 'Titles / 03'), el('span', 'micro dim', 'YouTube'));
+  titles.append(th);
+  data.titles.forEach((t, n) => {
+    const row = el('div', 'title-row');
+    row.append(el('span', 'micro dim', `0${n + 1}`), el('p', 'title-text', t));
+    row.append(actions(
+      btn => copyText(t, btn),
+      btn => refine(`Title ${n + 1}`, data.titles[n], btn, v => data.titles[n] = v)
+    ));
+    titles.append(row);
+  });
+  frag.append(titles);
+
+  block('Description', data.description,
+    btn => copyText(data.description, btn),
+    btn => refine('Description', data.description, btn, v => data.description = v));
+
+  const tags = el('article', 'block');
+  tags.style.setProperty('--i', i++);
+  const tagHead = el('div', 'block-head');
+  tagHead.append(el('h3', 'micro', 'Hashtags'), actions(
+    btn => copyText(asText(data.hashtags), btn),
+    btn => refine('Hashtags', data.hashtags, btn, v => data.hashtags = v)
+  ));
+  const tagWrap = el('div', 'tags');
+  const list = Array.isArray(data.hashtags) ? data.hashtags : String(data.hashtags).split(/\s+/).filter(Boolean);
+  list.forEach(h => tagWrap.append(el('span', 'tag', '#' + String(h).replace(/^#/, ''))));
+  tags.append(tagHead, tagWrap);
+  frag.append(tags);
+
+  block('Thumbnail concept', data.thumbnail,
+    btn => copyText(data.thumbnail, btn),
+    btn => refine('Thumbnail concept', data.thumbnail, btn, v => data.thumbnail = v));
+
+  outBody.append(frag);
+  $('#copyAll').hidden = false;
+  $('#status').textContent = 'Ready / 07 items';
+  loadedTopic = String(new FormData(form).get('topic') || '').trim();
+}
+
+function flashError(text) {
+  let e = $('#msg');
+  if (!e) { e = el('p', 'form-error'); e.id = 'msg'; e.setAttribute('role', 'alert'); $('.generate').before(e); }
+  e.textContent = text;
+  clearTimeout(flashError.t);
+  flashError.t = setTimeout(() => e.remove(), 6000);
+}
+
+/* copy all */
+$('#copyAll').onclick = e => {
+  if (!data) return;
+  const text = [
+    'TIDEWATER STUDIO — RELEASE PACKAGE',
+    '',
+    'TOPIC', loadedTopic || '—', '',
+    'LOGLINE', data.logline, '',
+    'TITLES', ...data.titles.map((t, i) => `0${i + 1}  ${t}`), '',
+    'DESCRIPTION', data.description, '',
+    'HASHTAGS', asText(data.hashtags), '',
+    'THUMBNAIL CONCEPT', data.thumbnail
+  ].join('\n');
+  copyText(text, e.currentTarget);
+};
+
+const LINES = ['Reading the topic', 'Cutting three titles', 'Writing the description', 'Tagging the release', 'Checking the tone'];
+let lineTimer = null;
+function setLoading(on) {
+  if (!on) { clearInterval(lineTimer); return; }
+  let n = 0;
+  const box = el('div', 'loading');
+  box.innerHTML = `
+    <div class="loading-head">
+      <span class="micro" id="loadLine">${LINES[0]}</span>
+      <span class="micro dim">Working</span>
+    </div>
+    <div class="load-bar"><i></i></div>
+    <div class="skel"><span style="width:38%"></span><span style="width:72%"></span><span style="width:58%"></span></div>
+    <div class="skel"><span style="width:22%"></span><span style="width:64%"></span><span style="width:48%"></span></div>
+    <div class="skel"><span style="width:30%"></span><span style="width:80%"></span><span style="width:52%"></span></div>`;
+  outBody.replaceChildren(box);
+  lineTimer = setInterval(() => {
+    n = (n + 1) % LINES.length;
+    const line = $('#loadLine'); if (line) line.textContent = LINES[n];
+  }, 1400);
+}
+
+function normalize(d) {
+  const logline = String(d?.logline || '').trim();
+  let titles = Array.isArray(d?.titles) ? d.titles.map(t => String(t).trim()).filter(Boolean) : [];
+  let description = String(d?.description || '').trim();
+  // a bare "Credits:" line reads like a bug to the user
+  description = description.replace(/Credits:\s*$/i, 'Credits: [add credits]');
+  let hashtags = Array.isArray(d?.hashtags)
+    ? d.hashtags.map(h => String(h))
+    : String(d?.hashtags || '').split(/[\s,]+/);
+  hashtags = hashtags.map(h => h.replace(/^#/, '').replace(/[^\p{L}\p{N}_]+/gu, '').trim()).filter(Boolean);
+  const thumbnail = String(d?.thumbnail || '').trim();
+  // small models sometimes emit credits as a stray top-level key
+  const creditKey = Object.keys(d || {}).find(k => /^credits?\s*:/i.test(k));
+  if (creditKey && !/credits:/i.test(description)) description += '\n\n' + creditKey.trim();
+  if (description && !/credits:/i.test(description)) description += '\n\nCredits: [add credits]';
+  if (!logline || !titles.length || !description || !hashtags.length || !thumbnail) {
+    throw new Error('The model returned an incomplete package. Try again, or pick a larger local model.');
+  }
+  while (titles.length < 3) titles.push(titles[0]);
+  return { logline, titles: titles.slice(0, 3), description, hashtags: hashtags.slice(0, 8), thumbnail };
+}
+
+async function generate() {
+  if (busy) return;
+  const fd = Object.fromEntries(new FormData(form));
+  if (!String(fd.topic || '').trim() || String(fd.topic).trim().length < 3) {
+    flashError('Describe your song or film in a sentence or more.'); topicEl.focus(); return;
+  }
+  const issue = engineIssue();
+  if (issue) {
+    flashError(issue);
+    if (engine.mode === 'api') (apiKeyEl.value.trim() ? baseUrlEl : apiKeyEl).focus();
+    return;
+  }
+  busy = true;
+  const btn = $('#go'); btn.disabled = true;
+  status.textContent = 'Thinking'; $('#copyAll').hidden = true;
+  const old = btn.firstElementChild.textContent; btn.firstElementChild.textContent = 'Generating';
+  setLoading(true);
+  try {
+    data = normalize(await call(fd));
+    setLoading(false);
+    render();
+  } catch (e) {
+    setLoading(false);
+    status.textContent = 'Error';
+    flashError(e.message);
+    outBody.replaceChildren(emptyState);
+  }
+  busy = false; btn.disabled = false; btn.firstElementChild.textContent = old;
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); generate(); });
+addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); generate(); }
+});
+</script>
+</body>
+</html>
